@@ -1,0 +1,7 @@
+# Database exports and the files derived from them hold publisher abstracts: do not publish
+search/raw/*
+!search/raw/README.md
+screening/pool_triagem.csv
+search/relatorio_busca.md
+__pycache__/
+.DS_Store

@@ -1,0 +1,72 @@
+{
+ "_nota": "Strings canonicas. A busca usa DUAS queries por base: Q1 (P AND R) e QF (P AND F). Q2, Q3 e Q4 deixaram de ser buscas e passaram a ser VISTAS ANALITICAS, calculadas localmente por build_pool.py a partir dos blocos M, MEC e R sobre titulo+resumo. Motivo: Q2/Q3/Q4 sao refinamentos de P AND F e deixavam 32% de P AND F invisivel a busca (D-13). O '*' indica truncamento. Bloco F corrigido em 2026-08-17 (D-15): adaptab* nao casava com 'adaptive'/'adaptation', e 'dynamic process' faltava — quatro estudos de controle da familia RQ-SLR 3 ficavam inalcancaveis. Bloco S (sustentabilidade) e query QS adicionados em 2026-08-18 (D-19).",
+ "_blocos": {
+  "P_processo": "(\"business process*\" OR \"process model*\" OR \"process management\" OR BPMN OR BPM OR workflow* OR \"process-aware information system*\" OR choreograph*)",
+  "F_flexibilidade": "(flexib* OR adapt* OR agil* OR variabilit* OR configurab* OR \"dynamic process*\" OR \"dynamic business process*\" OR \"dynamic workflow*\")",
+  "MEC_mecanismo": "(\"run-time\" OR runtime OR \"self-adaptive\" OR reconfigur* OR \"rule-based\" OR declarative OR \"case management\" OR \"process change\" OR \"intelligent automation\" OR \"robotic process automation\" OR RPA OR \"artificial intelligence\" OR \"machine learning\" OR \"process mining\" OR \"model-driven\" OR \"multi-agent\")",
+  "M_metricas": "(metric* OR indicator* OR measur* OR KPI OR \"key performance indicator*\" OR quantif* OR assess* OR evaluat* OR taxonom* OR classif* OR characteri*)",
+  "S_sustentabilidade": "(sustainab* OR \"green business process*\" OR \"green BPM\" OR \"green process*\" OR \"circular economy\" OR \"carbon footprint\" OR decarboni* OR ESG OR \"environmental performance\" OR \"environmental impact\" OR \"energy efficien*\" OR \"life cycle assessment\" OR \"eco-efficien*\")",
+  "R_desastre_climatico": "(resilien* OR \"business continuity\" OR disaster* OR crisis OR crises OR disruption OR disruptions OR \"disruptive event*\" OR \"emergency management\" OR \"emergency response\" OR \"emergency preparedness\" OR pandemic OR \"climate change\" OR \"climate risk\" OR \"climate adaptation\" OR \"extreme weather\" OR catastroph*)",
+  "PRESC_prescritivo": "(\"prescriptive process monitoring\" OR \"prescriptive business process*\" OR \"prescriptive analytics\" OR \"prescriptive monitoring\" OR \"process intervention*\" OR \"alarm-based\" OR \"alarm system*\" OR \"intervention polic*\" OR \"treatment effect*\" OR \"causal inference\")"
+ },
+ "queries": [
+  {
+   "id": "Q0",
+   "rq": "baseline",
+   "tipo": "documental",
+   "descricao": "String original do protocolo. Preservada para reprodutibilidade; NAO e executada.",
+   "string": "(\"organizational resilience\" OR \"business continuity\" OR \"disaster management\" OR \"disaster response\") AND (\"business process management\" OR \"process adaptation\" OR \"dynamic process\" OR \"adaptive process\") AND ((\"process metrics\" OR \"process indicators\" OR \"KPI\" OR \"performance measurement\") OR (\"intelligent automation\" OR \"robotic process automation\" OR \"RPA\" OR \"artificial intelligence\"))"
+  },
+  {
+   "id": "Q1",
+   "rq": "RQ-SLR 1",
+   "tipo": "busca",
+   "descricao": "Processo de negocio x disrupcao/resiliencia. Executada em cada base.",
+   "string": "(\"business process*\" OR \"process model*\" OR \"process management\" OR BPMN OR BPM OR workflow* OR \"process-aware information system*\" OR choreograph*) AND (resilien* OR \"business continuity\" OR disaster* OR crisis OR crises OR disruption OR disruptions OR \"disruptive event*\" OR \"emergency management\" OR \"emergency response\" OR \"emergency preparedness\" OR pandemic OR \"climate change\" OR \"climate risk\" OR \"climate adaptation\" OR \"extreme weather\" OR catastroph*)"
+  },
+  {
+   "id": "QF",
+   "rq": "RQ-SLR 2 e 3",
+   "tipo": "busca",
+   "descricao": "Processo de negocio x flexibilidade. Executada em cada base. Substitui Q2 e Q3, que eram subconjuntos e deixavam de fora 32% da literatura de flexibilidade — inclusive o estudo de controle C06 (D-13).",
+   "string": "(\"business process*\" OR \"process model*\" OR \"process management\" OR BPMN OR BPM OR workflow* OR \"process-aware information system*\" OR choreograph*) AND (flexib* OR adapt* OR agil* OR variabilit* OR configurab* OR \"dynamic process*\" OR \"dynamic business process*\" OR \"dynamic workflow*\")"
+  },
+  {
+   "id": "QS",
+   "rq": "RQ-SLR 2 (dimensao de sustentabilidade)",
+   "tipo": "busca",
+   "descricao": "Processo de negocio x sustentabilidade. Terceiro eixo da busca, ao lado de Q1 (disrupcao) e QF (flexibilidade). Adicionado em D-19: o objetivo da tese cita 'indicadores de flexibilidade E aspectos de sustentabilidade', mas nenhuma string tinha termo de sustentabilidade — os estudos do tema so estavam no pool por acidente.",
+   "string": "(\"business process*\" OR \"process model*\" OR \"process management\" OR BPMN OR BPM OR workflow* OR \"process-aware information system*\" OR choreograph*) AND (sustainab* OR \"green business process*\" OR \"green BPM\" OR \"green process*\" OR \"circular economy\" OR \"carbon footprint\" OR decarboni* OR ESG OR \"environmental performance\" OR \"environmental impact\" OR \"energy efficien*\" OR \"life cycle assessment\" OR \"eco-efficien*\")"
+  },
+  {
+   "id": "QP",
+   "rq": "RQ-SLR 4",
+   "tipo": "busca complementar",
+   "descricao": "Busca complementar da D-42. O bloco PRESC nao existia na string original e o subcampo de monitoramento prescritivo ficou estruturalmente invisivel. Reportar no PRISMA como busca complementar, com contagens separadas.",
+   "string": "P_processo AND PRESC_prescritivo"
+  }
+ ],
+ "_vistas_analiticas": {
+  "_nota": "Calculadas por build_pool.py sobre titulo+resumo de cada registro; NAO sao buscas. Garantem que o recorte por RQ seja uniforme entre bases, em vez de depender da sintaxe de cada uma.",
+  "M_caracterizacao": {
+   "rq": "RQ-SLR 2",
+   "condicao": "QF e bloco M",
+   "bloco": "(metric* OR indicator* OR measur* OR KPI OR \"key performance indicator*\" OR quantif* OR assess* OR evaluat* OR taxonom* OR classif* OR characteri*)"
+  },
+  "MEC_mecanismo": {
+   "rq": "RQ-SLR 3",
+   "condicao": "QF e bloco MEC",
+   "bloco": "(\"run-time\" OR runtime OR \"self-adaptive\" OR reconfigur* OR \"rule-based\" OR declarative OR \"case management\" OR \"process change\" OR \"intelligent automation\" OR \"robotic process automation\" OR RPA OR \"artificial intelligence\" OR \"machine learning\" OR \"process mining\" OR \"model-driven\" OR \"multi-agent\")"
+  },
+  "R_desastre_climatico": {
+   "rq": "RQ-SLR 4",
+   "condicao": "QF e bloco R",
+   "bloco": "(resilien* OR \"business continuity\" OR disaster* OR crisis OR crises OR disruption OR disruptions OR \"disruptive event*\" OR \"emergency management\" OR \"emergency response\" OR \"emergency preparedness\" OR pandemic OR \"climate change\" OR \"climate risk\" OR \"climate adaptation\" OR \"extreme weather\" OR catastroph*)"
+  },
+  "S_sustentabilidade": {
+   "rq": "RQ-SLR 2",
+   "condicao": "bloco S sobre titulo+resumo",
+   "bloco": "(sustainab* OR \"green business process*\" OR \"green BPM\" OR \"green process*\" OR \"circular economy\" OR \"carbon footprint\" OR decarboni* OR ESG OR \"environmental performance\" OR \"environmental impact\" OR \"energy efficien*\" OR \"life cycle assessment\" OR \"eco-efficien*\")"
+  }
+ }
+}

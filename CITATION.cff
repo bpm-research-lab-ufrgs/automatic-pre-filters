@@ -1,0 +1,35 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: build pool
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - given-names: Izaque Dione
+    family-names: Nunes
+    email: izaque.nunes@inf.ufrgs.br
+    name-particle: Izaque
+    affiliation: UFRGS
+    orcid: 'https://orcid.org/0009-0005-5127-5009'
+  - given-names: Lucineia Heloisa
+    family-names: Thom
+    orcid: 'https://orcid.org/0000-0002-0620-9302'
+    email: lucineia@inf.ufrgs.br
+    affiliation: UFRGS
+repository-code: >-
+  https://github.com/bpm-research-lab-ufrgs/automatic-pre-filters
+abstract: |2-
+   This code was used to merge the records of six sources,
+    remove duplicates and apply the automatic pre-filters
+    before title screening in a systematic literature review
+    on business process flexibility and adaptation. The
+    pre-filters are keyword rules applied to the title and
+    the abstract of each record.
+keywords:
+  - systematic literature review
+  - automatic pre-filtering
+  - business process management
+  - process flexibilty
