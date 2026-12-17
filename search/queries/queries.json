@@ -42,7 +42,7 @@
    "id": "QP",
    "rq": "RQ-SLR 4",
    "tipo": "busca complementar",
-   "descricao": "Busca complementar da D-42. O bloco PRESC nao existia na string original e o subcampo de monitoramento prescritivo ficou estruturalmente invisivel. Reportar no PRISMA como busca complementar, com contagens separadas.",
+   "descricao": "Busca complementar da D-42. O bloco PRESC nao existia na string original e o subcampo de monitoramento prescritivo ficou estruturalmente invisivel.",
    "string": "P_processo AND PRESC_prescritivo"
   }
  ],

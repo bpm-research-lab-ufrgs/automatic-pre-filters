@@ -13,6 +13,7 @@ Scripts used to merge the records of six sources, remove duplicates and apply th
 | `search/queries/queries.json` | Search strings and their blocks |
 | `screening/prefilter_decisions.csv` | Decision of the pre-filters for each unique record, with the reason |
 
+
 ## How to run
 
 You need Python 3 and nothing else: the scripts use only the standard library. You also need your own exports from the databases, because the ones used in the review cannot be redistributed.

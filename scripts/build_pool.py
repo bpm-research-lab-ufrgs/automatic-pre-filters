@@ -346,7 +346,6 @@ def main():
         for k, v in sorted(por_fonte.items()):
             fh.write(f"| {k} | {v} |\n")
         fh.write(f"| **Total bruto** | **{total_bruto}** |\n")
-        fh.write("\n## Numeros para o PRISMA\n\n")
         fh.write(f"- Identificados: **{total_bruto}**\n")
         fh.write(f"- Duplicatas removidas: **{total_bruto - n_unicos}**\n")
         fh.write(f"- Registros unicos: **{n_unicos}**\n")
